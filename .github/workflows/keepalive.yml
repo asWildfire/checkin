@@ -19,12 +19,12 @@ jobs:
       - name: Update keepalive timestamp
         run: |
           mkdir -p .github
-          echo "Last keepalive: $(date -u '+%Y-%m-%d %H:%M:%S UTC')" > .github/keepalive.txt
+          echo "Last keepalive: $(date -u '+%Y-%m-%d %H:%M:%S UTC')" > .github/keepalive-fork.txt
 
       - name: Commit and push changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .github/keepalive.txt
+          git add .github/keepalive-fork.txt
           git commit -m "chore: keep actions active" || exit 0
           git push
